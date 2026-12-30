@@ -1,0 +1,36 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>What can a single measurement tell us?</title><link rel="icon" href="favicon.svg">
+<link rel="stylesheet" href="vendor/reset.css"><link rel="stylesheet" href="vendor/reveal.css"><link rel="stylesheet" href="style.css">
+<div class="reveal"><div class="slides">
+<section><div class="k">Cellular dynamics &nbsp; / &nbsp; Research seminar</div>
+<h1>What can a single<br />
+measurement tell us?</h1>
+<p>Lukas Buecherl<br />
+Department of Biological and Chemical Engineering · Utah State University</p>
+</section>
+<section>
+<section><div class="k">01 &nbsp; / &nbsp; A simple model</div><h2>Two different systems can settle at the same level.</h2>
+<p>Suppose a cell produces a protein at a constant rate and loses a fixed fraction per unit time.</p>
+<p class="eq">Steady level = production rate / loss rate</p>
+<p>Double both rates and the steady level stays the same.</p>
+<p class="small">↓ Derivation → Compare the trajectories</p></section>
+<section><div class="k">Optional derivation</div><h2>The ratio sets the plateau.</h2>
+<p class="eq">dA/dt = k − dA</p><p>Here A is abundance, k is constant production, and d is the first-order loss constant. At steady state, A = k/d.</p>
+<p class="eq">A(t) = (k/d)(1 − e<sup>−dt</sup>)</p>
+<p>Starting from zero, the response reaches half its plateau at ln(2)/d.</p>
+</section>
+</section>
+<section><div class="k">02 &nbsp; / &nbsp; Interactive model</div><h2>When can we tell them apart?</h2>
+<div class="dual"><div><p>The slower system has rates (2, 1). The faster one has rates (4, 2).</p><p>Both approach 2.</p>
+<label for="time">Time = <output id="val">0.693</output></label><br><input id="time" type="range" min="0" max="4" step="0.001" value="0.693"><p class="small">Simulated example · Arbitrary units</p></div><div class="plot"></div></div>
+</section>
+<section><div class="k">03 &nbsp; / &nbsp; Implication</div><h2>At time ln(2), the two predictions differ by 0.5.</h2><p class="eq">Slower response = 1.0 Faster response = 1.5</p>
+<p>This is the largest absolute gap for these two models. A measurement near the plateau would miss most of it.</p><p class="small">The best measurement time can change with the model and the measurement noise.</p></section>
+<section><div class="k">04 &nbsp; / &nbsp; Open question</div><h2>Which measurements stay informative when the rates are uncertain?</h2>
+<p>Compare a fixed schedule with one chosen across several plausible rates. Test how accurately each recovers the rates from noisy observations.</p><p class="small"><a href="index.html" data-lab></a> &nbsp; · &nbsp; lukas.buecherl@usu.edu</p>
+</section>
+</div></div><script src="identity.js"></script><script src="vendor/reveal.js"></script><script src="plot.js"></script>
+<script>
+const slider=document.querySelector('#time');
+slider.oninput=()=>{document.querySelector('#val').value=Number(slider.value).toFixed(3);plot(document.querySelector('.plot'),Number(slider.value))};
+Reveal.initialize({width:1280,height:720,margin:0.065,hash:true,slideNumber:'h.v',transition:'fade'});
+</script></html>

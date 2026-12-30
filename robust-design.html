@@ -1,0 +1,40 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Robust Design | Cellular Dynamics and Design</title><link rel="icon" href="favicon.svg"><link rel="stylesheet" href="style.css"><link rel="stylesheet" href="lab.css"><link rel="stylesheet" href="research.css"><style>
+.project-heading{position:relative}
+.project-heading svg{width:1.4em;height:1.4em;position:absolute;right:calc(100% + .55em);top:-.075em}
+@media(max-width:960px){.project-heading{display:flex;align-items:flex-start;gap:.5em}.project-heading svg{position:static;flex:none}}
+@media(forced-colors:active){.project-heading svg{--accent:CanvasText}}
+</style></head>
+<body><a class="skip" href="#content">Skip to content</a><main><header id="mast"></header><div id="content" tabindex="-1">
+<div class="research-wrap">
+<div class="intro-pair"><div><div class="k"><a href="research.html">Research</a></div><h1 id="robust-design">Robust Design</h1>
+<p>A genetic circuit can briefly switch off and recover between two measurements. Whether that interruption matters depends on what the next part of the system needs.</p></div>
+<svg viewBox="0 0 360 190" role="img" aria-label="Genetic circuit with a transient disturbance and a return to a stable response">
+<path d="M42 59H319" stroke="#b7c8ce" stroke-width="30" opacity=".5"/>
+<path d="M42 59H319M151 15V100" fill="none" stroke="#738e9f" stroke-dasharray="3 5"/>
+<path class="trace" pathLength="1" d="M42 59H133C146 59 146 99 161 99S181 38 201 38S219 68 239 68S255 56 269 56S279 59 319 59" fill="none" stroke="#b64e24" stroke-width="3.5" stroke-linecap="round"/>
+<g fill="none" stroke="#0f2439" stroke-linecap="round" stroke-linejoin="round"><path d="M36 149H324" stroke-width="3"/><path d="M65 149V111H100M90 101L101 111L90 121M293 149V115M276 115H310" stroke-width="5"/></g>
+<path d="M119 149A19 19 0 0 1 157 149Z" fill="#244761"/>
+<path d="M183 134H235L253 149L235 164H183Z" fill="#b64e24"/>
+</svg>
+</div>
+<section class="strand"><h2>Projects</h2><div><h3 id="reliability" class="project-heading"><svg aria-hidden="true" focusable="false" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 16h5V8h6m-6 8v8h6M22 8h4v16h-4m4-8h4"/>
+<path d="M13 4h4l5 4-5 4h-4zM13 20h4l5 4-5 4h-4z" stroke="var(--accent)"/></svg><span>Comparing circuit designs</span></h3>
+<p>Three circuits can implement the same logic with different paths for signals to travel. In our comparison, models agreed on the top design when we scored both steady behavior and transitions. They still gave different probabilities of failure for individual input changes.</p>
+<p>That distinction matters when choosing a model. A model that ranks designs correctly may still give a poor estimate of risk. Would the same design come out ahead if we allowed brief interruptions?</p>
+<p><a href="models.html#interruptions">Change the allowed interruption time</a></p>
+<h3 id="verification" class="project-heading"><svg aria-hidden="true" focusable="false" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 3 27 7v7q0 10-11 15Q5 24 5 14V7Z"/>
+<path d="m10.5 15 4 4 7-8" stroke="var(--accent)" stroke-width="2.7"/></svg><span>Checking the odds of failure</span></h3>
+<p>Two analysis tools can give different answers simply because they are checking different events. A signal that is high at the end of a time window may have fallen below the threshold earlier.</p>
+<p>With collaborators, we published 88 benchmark cases in two model formats, SBML and PRISM. They let researchers compare tools on the same problems. How well do the tools agree when a failure is rare?</p>
+<h3 id="standards" class="project-heading"><svg aria-hidden="true" focusable="false" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 23h28M6 23V10h8m-3-3 3 3-3 3M27 23V11m-3 0h6"/>
+<path d="M11 19h8l4 4-4 4h-8Z" fill="var(--accent)" stroke="var(--accent)"/></svg><span>Sharing biological designs</span></h3>
+<p>A list of DNA parts leaves out which component controls which gene. The Synthetic Biology Open Language (SBOL) gives software a way to describe those relationships.</p>
+<p>We helped develop the SBOL Converter to translate older designs into SBOL 3. That makes earlier work accessible in newer tools. Which relationships survive a round trip between tools, and how can we detect any losses?</p></div></section><section class="strand"><h2>Selected work</h2><div><ul>
+<li><a href="https://doi.org/10.1515/jib-2026-0002">A standardized SBML/PRISM benchmark library</a> · 2026</li>
+<li><a href="https://doi.org/10.1515/jib-2026-0005">SBOL Converter</a> · 2026</li>
+<li><a href="https://doi.org/10.1021/acssynbio.3c00708">Model complexity and circuit robustness</a> · 2024</li>
+<li><a href="https://doi.org/10.1515/jib-2022-0058">SBOL specification</a> · 2023</li>
+</ul></div></section><section class="strand"><h2>People</h2><div><p><a href="people.html#lukas">Lukas Buecherl</a> · <a href="join.html">Collaborate with us</a></p></div></section><div class="also"><span class="k">Other directions</span><a href="cellular-dynamics.html">Cellular Dynamics</a> <a href="predictive-modeling.html">Predictive Modeling</a></div>
+</div>
+</div><footer id="base"></footer></main>
+<script src="identity.js"></script><script src="nav.js"></script><script src="research.js"></script></body></html>

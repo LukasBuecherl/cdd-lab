@@ -1,0 +1,253 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Cellular Dynamics &amp; Design | Utah State University</title><link rel="icon" href="favicon.svg"><link rel="stylesheet" href="style.css"><link rel="stylesheet" href="lab.css"><style>
+#mast{position:sticky;top:0;background:var(--paper);z-index:6}
+#mast button{display:none}
+#lab-animation{--top:94px}
+#overview{scroll-margin-top:125px}
+@media(max-width:1300px){
+main #mast{flex-direction:row;align-items:center;padding:12px 0}
+#mast button{display:block;padding:8px 14px}
+main #mast nav{display:none;position:absolute;top:100%;left:0;right:0;background:var(--paper);border-bottom:1px solid var(--line);padding:15px 0;gap:8px 24px}
+main #mast.expanded nav{display:flex;flex-wrap:wrap}
+}
+@media(max-width:650px){
+#mast .brand small{display:none}#mast .brand strong{font-size:16px;line-height:1.2}
+#mast .brand{gap:7px;line-height:1.15}#mast .brand img{width:34px;height:34px}
+#mast button{font-size:14px;padding:8px 10px}
+main #mast.expanded nav{display:grid;grid-template-columns:1fr 1fr}
+}
+</style><link rel="stylesheet" href="home.css"></head>
+<body><a class="skip" href="#content">Skip to content</a><main><header id="mast"></header><div id="content" tabindex="-1">
+<a class="skip" href="#overview">Skip to research</a>
+<div id="lab-animation"></div>
+<template id="animation-template"><style>
+*{box-sizing:border-box}
+.actions,.rail,.row{display:flex;align-items:center;justify-content:space-between}
+button,a{line-height:1.25;color:inherit;font:inherit;cursor:pointer;background:none;border:none;text-decoration:none;padding:0}
+button:hover,a:hover,[aria-current=true]{color:var(--fire)}
+:focus-visible{outline:3px solid #14618b;outline-offset:4px}
+#story{height:calc(350svh - var(--top))}
+#scene{position:sticky;top:var(--top);height:calc(100svh - var(--top));min-height:500px;display:grid;grid-template-rows:1fr auto}
+.layout{display:grid;grid-template-columns:45% 55%;align-items:center;min-height:0}
+.kicker{font:600 13px/1.5 Arial;letter-spacing:2px;text-transform:uppercase;display:flex;align-items:center;gap:12px;color:#97411f}
+.kicker:before{content:"";width:34px;height:2px;background:var(--fire)}
+h1{font-size:min(7.5vw,12vh,122px);line-height:.99;letter-spacing:-.067em;margin:.31em 0;font-weight:550}
+em{font-family:Georgia,'Times New Roman',serif;color:var(--fire);font-weight:400;letter-spacing:-.055em;font-size:1.09em}
+p{font-size:clamp(18px,1.45vw,23px);line-height:1.52;max-width:23em;margin:0;color:#33495a;text-wrap:pretty}
+.actions{justify-content:flex-start;gap:26px;margin-top:34px;font-size:15px}
+.primary{border-radius:40px;padding:15px 23px;background:var(--ink);color:white;display:flex;align-items:center;gap:12px}
+.primary:hover{background:#29445b;color:white}
+.secondary{border-bottom:1px solid;padding:4px 0}
+#art{position:relative;width:100%;height:100%;min-height:0}
+canvas,#art>svg{position:absolute;width:100%;height:100%;inset:0;overflow:visible}
+#art svg{fill:var(--ink);font:19px Arial}
+#art g{transition:none}
+.rail{padding:12px 0 clamp(25px,6vh,72px);gap:38px}
+#steps{display:flex;flex:1}
+#steps button{position:relative;flex:1;text-align:left;border-top:2px solid var(--line);padding:19px 0 5px;font-size:15px;color:#495968}
+#steps button:before{content:"";position:absolute;top:-6px;left:0;width:10px;height:10px;background:var(--paper);box-shadow:0 0 0 1.5px #79858c;border-radius:50%}
+#steps button[aria-current=true],#steps button:hover{color:#9e421d;font-weight:bold}
+#steps button.past:before,#steps button[aria-current=true]:before{background:var(--fire);box-shadow:0 0 0 2px var(--paper),0 0 0 3px var(--fire)}
+#steps button.past{border-color:var(--fire)}
+#pause{border:1px solid #adb4b5;border-radius:50%;width:44px;height:44px;display:grid;place-items:center}
+#pause svg{fill:currentColor}
+#copy{position:relative;z-index:1}
+#copy:not([data-i="0"]) h1{font-size:min(5.4vw,8vh,80px)}
+#sliders{max-width:380px;margin-top:16px}
+.row{margin-top:9px}
+input{width:100%;accent-color:var(--fire);height:24px;margin:0}
+output{font-variant-numeric:tabular-nums}
+@media(max-width:760px){
+.layout{display:flex;flex-direction:column;justify-content:center;align-items:stretch}
+#copy{padding-top:22px}
+#art{flex:1;min-height:0}
+.kicker{font-size:11px;letter-spacing:1.5px}
+h1,#copy:not([data-i="0"]) h1{font-size:clamp(33px,9.5vw,60px);margin:13px 0;line-height:1.05}
+h1 br{display:none}
+p{font-size:17px;max-width:none;line-height:1.4}
+.actions{margin-top:16px;gap:18px;font-size:14px}.primary{padding:12px 17px}
+.rail{gap:10px;padding:10px 0 23px}
+#steps button{font-size:13px;text-align:center;padding-top:16px}
+#steps button:before{left:calc(50% - 5px)}
+#pause{width:36px;height:36px}
+#sliders{font-size:15px}#sliders .row{margin-top:3px}
+}
+@media(max-height:650px){:root{--head:54px}.brand svg{height:34px}.actions{margin-top:10px}.rail{padding-bottom:12px}#copy{padding-top:10px}p{font-size:16px}#sliders{margin-top:4px}h1{margin:8px 0}}
+@media(max-width:365px){.brand{font-size:14px}.wrap{width:93%}#steps button{font-size:12px}}
+#pause[hidden]{display:none}
+@media(max-width:760px){#steps button:nth-child(3){flex:1.55}#steps button:first-child{flex:.7}#steps button:nth-child(5){flex:1.1}#art svg{font-size:22px}}
+
+:host{display:block;--fire:#B64E24;font:16px/1.35 Arial,sans-serif}
+.layout{min-width:0}#copy{min-width:0}
+h1{font-weight:700}
+.row{font-size:15px}
+@media(max-width:760px){#copy{padding-top:12px}#art{min-height:195px}#scene{min-height:570px}.rail{padding-bottom:12px}}
+@media(max-height:650px){#scene{min-height:490px}}
+@media(max-height:650px) and (max-width:760px){#scene{min-height:560px}}
+@media(forced-colors:active){button{border:1px solid ButtonText}}
+#copy:not([data-i="0"]) h1{font-size:min(4.35vw,6.6vh,66px);letter-spacing:-.05em;line-height:1.04}
+#copy[data-i="4"] h1{font-size:min(4.15vw,6vh,62px)}
+#copy[data-i="4"] .actions{margin-top:16px}
+.summary{font-size:14px;gap:12px;margin:0}
+#sliders{max-width:400px}
+@media(min-width:761px) and (max-height:785px){
+#copy[data-i="4"] h1{margin:10px 0}
+#copy[data-i="4"] p{font-size:16px;line-height:1.35}
+#sliders,.row{margin-top:4px}
+.rail{padding-bottom:18px}
+}
+@media(max-width:760px){
+#copy:not([data-i="0"]) h1{font-size:clamp(28px,8.4vw,48px);margin:10px 0}
+#copy[data-i="4"] p{font-size:16px;line-height:1.3}
+#copy[data-i="4"] .actions,#sliders,.row{margin-top:5px}
+#copy[data-i="4"] .kicker{letter-spacing:.8px}
+#copy[data-i="4"] .kicker:before{display:none}
+#scene:has(#copy[data-i="4"]){min-height:635px}
+.summary{font-size:13px}
+}
+/* Let short screens scroll normally through a manually selected stage. */
+:host([compact]) #story{height:auto}
+:host([compact]) #scene{position:relative;top:auto;height:auto;min-height:0}
+:host([compact]) .layout{min-height:0}
+:host([compact]) #art{min-height:clamp(210px,60vw,320px)}
+:host([compact]) .rail{padding:16px 0}
+:host([compact]) #copy{padding:14px 0}
+:host([compact]) #steps button{overflow-wrap:anywhere}
+@media(max-width:365px){.rail{gap:4px}#steps button{font-size:11px}}
+</style><section id="story"><div id="scene" class="wrap"><div class="layout">
+<div id="copy" data-i="0"><div class="kicker" id="tag"></div><h1 id="title" aria-live="polite"></h1><p id="desc"></p>
+<div id="sliders" hidden>
+<label class="row" for="prod">Protein production <output id="pv"></output></label><input id="prod" type="range" min="1" max="6" step=".1" value="6">
+<label class="row" for="loss">Protein degradation <output id="lv"></output></label><input id="loss" type="range" min=".05" max=".4" step=".01" value=".30">
+<div class="row summary"><output id="result" for="prod loss"></output><button class="secondary" id="reset">Reset</button></div></div>
+<div class="actions"><button id="next" class="primary"></button><button class="secondary" id="skip"></button></div></div>
+<div id="art" role="img"><canvas aria-hidden="true"></canvas>
+<svg viewBox="0 0 600 480" aria-hidden="true">
+<defs><marker id="arrow" markerWidth="7" markerHeight="7" refX="6" refY="3" orient="auto"><path d="M0 0L6 3L0 6" fill="none" stroke="#0f2439"/></marker>
+<path id="rna" d="M-90 0q15 -24 30 0t30 0t30 0t30 0t30 0t30 0" fill="none" stroke="#b64e24" stroke-width="4"/>
+<g id="protein" stroke="#0f2439" stroke-width="3" fill="#f8f6ef"><path d="M-23 4C-32 -19 -9 -27 4 -19C24 -26 34 1 21 9C19 30 -9 27 -12 17Q-24 16 -23 4Z"/><path d="M-12 17Q-13 6 1 6T4 -19" fill="none"/></g></defs>
+<defs>
+<radialGradient id="blue" cx=".32" cy=".2" r=".83"><stop stop-color="#8aa7bb"/><stop offset=".42" stop-color="#325773"/><stop offset=".84" stop-color="#102c46"/><stop offset="1" stop-color="#091d32"/></radialGradient>
+<radialGradient id="amber" cx=".33" cy=".2" r=".84"><stop stop-color="#ffcca0"/><stop offset=".43" stop-color="#dc7844"/><stop offset=".82" stop-color="#b44b20"/><stop offset="1" stop-color="#802e12"/></radialGradient>
+<radialGradient id="pearl" cx=".33" cy=".22" r=".82"><stop stop-color="#fffdf3"/><stop offset=".5" stop-color="#bfd1da"/><stop offset="1" stop-color="#62829b"/></radialGradient>
+<linearGradient id="foil" x2="0" y2="1"><stop stop-color="#d57949"/><stop offset="1" stop-color="#ae451e"/></linearGradient>
+<linearGradient id="dome" x2="0" y2="1"><stop stop-color="#53728b"/><stop offset="1" stop-color="#17344e"/></linearGradient>
+<filter id="shade" x="-35%" y="-50%" width="180%" height="220%"><feDropShadow dx="1" dy="4" stdDeviation="3" flood-color="#0f2439" flood-opacity=".17"/></filter>
+<circle id="n" r="7" fill="url(#blue)"/><circle id="c" r="7" fill="url(#amber)"/>
+<path id="stems" d="M92 240V180Q92 177 95 177H148M132 162L149 177L132 192M503 240V181M474 181H532"/>
+<g id="fold"><circle cx="-19" cy="12" r="11" fill="url(#amber)"/><circle cx="-24" cy="-4" r="12" fill="url(#blue)"/><circle cx="-10" cy="-19" r="13" fill="url(#blue)"/><circle cx="8" cy="-21" r="14" fill="url(#blue)"/><circle cx="23" cy="-11" r="11" fill="url(#amber)"/><circle cx="22" cy="9" r="12" fill="url(#blue)"/><circle cx="8" cy="20" r="13" fill="url(#blue)"/><circle cx="-7" cy="16" r="14" fill="url(#blue)"/><circle cx="2" cy="0" r="11" fill="url(#amber)"/><circle cx="-11" cy="-5" r="12" fill="url(#blue)"/><circle cx="11" cy="-7" r="13" fill="url(#blue)"/></g></defs>
+<g id="circuit">
+<g id="guides" stroke="#b7c1c3" fill="none">
+<circle cx="300" cy="240" r="199" stroke-dasharray="2 7"/>
+<path d="M78 108h16m-8 -8v16M506 108h16m-8 -8v16M78 372h16m-8 -8v16M506 372h16m-8 -8v16"/>
+<path d="M92 255v32M221 255v32M357 275v12M503 255v32" stroke-width="1.5"/>
+</g>
+<g>
+<path d="M40 240H560" stroke="#17334c" stroke-width="5"/>
+<g fill="url(#blue)">
+<circle cx="40" cy="240" r="4.25"/><circle cx="48" cy="240" r="4.25"/><circle cx="56" cy="240" r="4.25"/><circle cx="64" cy="240" r="4.25"/><circle cx="72" cy="240" r="4.25"/><circle cx="80" cy="240" r="4.25"/><circle cx="88" cy="240" r="4.25"/><circle cx="96" cy="240" r="4.25"/><circle cx="104" cy="240" r="4.25"/><circle cx="112" cy="240" r="4.25"/><circle cx="120" cy="240" r="4.25"/><circle cx="128" cy="240" r="4.25"/><circle cx="136" cy="240" r="4.25"/><circle cx="144" cy="240" r="4.25"/><circle cx="152" cy="240" r="4.25"/><circle cx="160" cy="240" r="4.25"/><circle cx="168" cy="240" r="4.25"/><circle cx="176" cy="240" r="4.25"/><circle cx="184" cy="240" r="4.25"/><circle cx="192" cy="240" r="4.25"/><circle cx="200" cy="240" r="4.25"/><circle cx="208" cy="240" r="4.25"/><circle cx="216" cy="240" r="4.25"/><circle cx="224" cy="240" r="4.25"/><circle cx="232" cy="240" r="4.25"/><circle cx="240" cy="240" r="4.25"/><circle cx="248" cy="240" r="4.25"/><circle cx="256" cy="240" r="4.25"/><circle cx="264" cy="240" r="4.25"/><circle cx="272" cy="240" r="4.25"/><circle cx="280" cy="240" r="4.25"/><circle cx="288" cy="240" r="4.25"/><circle cx="296" cy="240" r="4.25"/><circle cx="304" cy="240" r="4.25"/><circle cx="312" cy="240" r="4.25"/><circle cx="320" cy="240" r="4.25"/><circle cx="328" cy="240" r="4.25"/><circle cx="336" cy="240" r="4.25"/><circle cx="344" cy="240" r="4.25"/><circle cx="352" cy="240" r="4.25"/><circle cx="360" cy="240" r="4.25"/><circle cx="368" cy="240" r="4.25"/><circle cx="376" cy="240" r="4.25"/><circle cx="384" cy="240" r="4.25"/><circle cx="392" cy="240" r="4.25"/><circle cx="400" cy="240" r="4.25"/><circle cx="408" cy="240" r="4.25"/><circle cx="416" cy="240" r="4.25"/><circle cx="424" cy="240" r="4.25"/><circle cx="432" cy="240" r="4.25"/><circle cx="440" cy="240" r="4.25"/><circle cx="448" cy="240" r="4.25"/><circle cx="456" cy="240" r="4.25"/><circle cx="464" cy="240" r="4.25"/><circle cx="472" cy="240" r="4.25"/><circle cx="480" cy="240" r="4.25"/><circle cx="488" cy="240" r="4.25"/><circle cx="496" cy="240" r="4.25"/><circle cx="504" cy="240" r="4.25"/><circle cx="512" cy="240" r="4.25"/><circle cx="520" cy="240" r="4.25"/><circle cx="528" cy="240" r="4.25"/><circle cx="536" cy="240" r="4.25"/><circle cx="544" cy="240" r="4.25"/><circle cx="552" cy="240" r="4.25"/><circle cx="560" cy="240" r="4.25"/>
+</g>
+<g id="symbols">
+<g stroke-linecap="round" stroke-linejoin="round" fill="none">
+<use href="#stems" stroke="#132f48" stroke-width="8"/>
+</g>
+<path d="M190 240A31 31 0 0 1 252 240Z" fill="url(#dome)" stroke="#17344e" stroke-width="2"/>
+<path d="M304 215H387L415 240L387 265H304Z" stroke="#a5421d" stroke-linejoin="round" stroke-width="2.5" fill="url(#foil)"/>
+</g></g>
+<g text-anchor="middle" id="labels" font-weight="500"><text x="92" y="316">Promoter</text><text x="221" y="316">RBS</text><text x="357" y="316">CDS</text><text x="503" y="316">Terminator</text></g></g>
+<g id="expression" text-anchor="middle">
+<g stroke="#697f8d" fill="none" stroke-width="2" marker-end="url(#arrow)"><path d="M83 146V217"/><path d="M83 291V372"/></g>
+<text x="83" y="260">mRNA</text><text x="83" y="420">Protein</text>
+<g id="nascent"></g>
+<g id="poly">
+<g filter="url(#shade)">
+<ellipse cx="9" cy="-13" rx="39" ry="33" fill="url(#blue)"/>
+<ellipse cx="-21" cy="-9" rx="31" ry="30" fill="url(#blue)"/>
+<ellipse cx="33" cy="2" rx="22" ry="24" fill="url(#pearl)"/>
+<path d="M-50 7Q-32 -2 -12 7T56 3" fill="none" stroke="#0f2439" stroke-width="8" stroke-linecap="round"/>
+<ellipse cx="9" cy="21" rx="37" ry="23" fill="url(#blue)"/>
+<ellipse cx="-28" cy="17" rx="19" ry="20" fill="url(#amber)"/>
+<ellipse cx="28" cy="24" rx="16" ry="15" fill="url(#blue)"/>
+<path d="M-42 -9C-41 -30 -19 -29 -14 -40C-6 -57 34 -43 34 -18C34 9 12 13 -7 10Q-43 12 -42 -9" fill="url(#blue)"/>
+</g>
+<text x="-5" y="-7" fill="white" style="font:600 17px Arial">RNAP</text>
+</g>
+<g id="message"></g>
+<g id="chain"></g>
+<g id="ribo" filter="url(#shade)">
+<ellipse cy="-19" rx="39" ry="24" fill="url(#pearl)"/><ellipse cx="-14" cy="-14" rx="26" ry="22" fill="url(#blue)"/>
+<ellipse cx="14" cy="-10" rx="22" ry="17" fill="url(#blue)"/>
+<ellipse cy="15" rx="34" ry="17" fill="url(#pearl)"/>
+</g>
+<use href="#fold" x="331" y="410" filter="url(#shade)"/>
+</g>
+<g id="math" text-anchor="middle">
+<use href="#rna" transform="translate(121 128) scale(.67)"/><use href="#protein" x="300" y="128"/>
+<path d="M202 128H248" fill="none" stroke="#0f2439" stroke-width="2.5" marker-end="url(#arrow)"/><path d="M352 128H405" fill="none" stroke="#0f2439" stroke-width="2.5" marker-end="url(#arrow)"/>
+<text x="459" y="140" style="font-size:36px">∅</text>
+<text x="121" y="191">mRNA</text><text x="300" y="191">Protein</text><text x="459" y="191">Loss</text>
+<g style="font:italic 48px Georgia"><text x="134" y="291">dP</text><path d="M91 305H177" stroke="#0f2439" stroke-width="2"/><text x="134" y="353">dt</text><text x="226" y="319">=</text><text x="302" y="319" fill="#b64e24">α</text><text x="376" y="319">−</text><text x="458" y="319">δP</text></g>
+<text x="302" y="389" fill="#98401b">Production</text><text x="458" y="389">Degradation</text></g>
+<g id="graph"><g id="grid"></g><path d="M80 60V375H562" stroke="#0f2439" stroke-width="2" fill="none"/>
+<g fill="none" stroke-width="4"><path id="ref" stroke="#0f2439" stroke-dasharray="9 7"/><path id="curve" stroke="#b64e24" pathLength="1"/></g>
+<text x="80" y="35">Protein (a.u.)</text><text x="320" y="442" text-anchor="middle">Time (min)</text>
+<path d="M275 29h42" stroke="#0f2439" stroke-width="4" stroke-dasharray="8 5"/><text x="326" y="35">Baseline</text><path d="M438 29h42" stroke="#b64e24" stroke-width="4"/><text x="489" y="35">Yours</text></g>
+</svg></div></div>
+<div class="rail"><div id="steps" role="group" aria-label="Animation stages"></div><button id="pause"></button></div>
+</div></section>
+</template>
+<script type="application/json" id="animation-copy">[["DNA", "Utah State University", "Biology is \u003cbr>\u003cem>dynamic.\u003c/em>", "A cell can respond to a signal in minutes or hours. We study when that difference matters and how to design biological systems that respond reliably."], ["Circuit", "Biological design", "How do we design \u003cbr>\u003cem>a response?\u003c/em>", "Suppose a cell needs to make a protein within ten minutes. Which parts of this genetic circuit would you change to meet that deadline?"], ["Expression", "Cellular dynamics", "How do interactions \u003cbr>\u003cem>shape timing?\u003c/em>", "RNA polymerase copies DNA into messenger RNA. Ribosomes read that message to build proteins. The timing of both steps affects how quickly the protein accumulates."], ["Model", "Predictive modeling", "Can we predict \u003cbr>\u003cem>the response?\u003c/em>", "We combine experiments and models to predict how protein levels change over time. In this example, production is constant and loss increases as protein accumulates."], ["Explore", "What happens when timing changes?", "Same outcome. \u003cbr>\u003cem>Different dynamics.\u003c/em>", "Doubling both rates keeps the final protein level the same. If the cell needs 18 units by minute ten, which response gets there in time?"]]</script>
+
+<div class="heading" id="overview" tabindex="-1"><h2 id="our-research">Our research</h2><a class="more" href="research.html">All projects</a></div>
+<div class="areas"><section><svg viewBox="0 0 360 190" role="img" aria-label="Three cells responding to the same signal at different times">
+<defs>
+<linearGradient id="mem" x1="0" x2=".6" y2="1"><stop stop-color="#f8fcfb"/><stop offset="1" stop-color="#afcad7"/></linearGradient>
+<radialGradient id="signal" cx=".3" cy=".2" r=".9"><stop stop-color="#ffd59e"/><stop offset=".5" stop-color="#d67642"/><stop offset="1" stop-color="#983611"/></radialGradient>
+<g id="bacterium">
+<rect x="-55" y="-25" width="110" height="50" rx="25" fill="url(#mem)" stroke="#153650" stroke-width="2.6"/>
+<rect x="-50" y="-20" width="100" height="40" rx="20" fill="none" stroke="#688ca2"/>
+<path d="M-32 4C-20 -18 -3 18 7 -3S35 12 20 9S4 -11 -8 2S-27 -12 -16 -12" fill="none" stroke="#305675" stroke-width="2"/>
+<g fill="#4a7289"><circle cx="-37" cy="-6" r="2"/><circle cx="-27" cy="12" r="2"/><circle cx="34" cy="-7" r="2"/><circle cx="6" cy="14" r="2"/></g></g>
+</defs>
+<g stroke="#b6c8ce" fill="none" stroke-dasharray="3 5"><circle cx="180" cy="95" r="80"/><circle cx="180" cy="95" r="57"/></g>
+<g transform="translate(107 85) rotate(-35)"><use href="#bacterium"/><circle cx="-4" cy="-9" r="5" fill="url(#signal)" class="pulse"/></g>
+<g transform="translate(242 59) rotate(21)"><use href="#bacterium"/><g fill="url(#signal)" class="pulse mid"><circle cx="-21" cy="6" r="5"/><circle cx="3" cy="-9" r="5"/><circle cx="33" cy="5" r="5"/></g></g>
+<g transform="translate(207 141) rotate(-12)"><use href="#bacterium"/><g fill="url(#signal)" class="pulse late"><circle cx="-35" cy="3" r="5"/><circle cx="-18" cy="-9" r="5"/><circle cx="-6" cy="11" r="5"/><circle cx="4" cy="-10" r="5"/><circle cx="16" cy="5" r="5"/><circle cx="32" cy="-5" r="5"/></g></g>
+</svg>
+<h3>Cellular Dynamics</h3><p>We study how the order and timing of molecular interactions shape a cell’s response to signals.</p>
+<p><a href="cellular-dynamics.html#rna">Explore RNA circuits</a></p></section>
+<section>
+<svg viewBox="0 0 360 190" role="img" aria-label="Illustrative measurements around a predicted response, with a shaded uncertainty band">
+<path d="M46 40H318M46 95H318M46 150H318M110 22V165M180 22V165M250 22V165" fill="none" stroke="#b7c8ce" stroke-dasharray="3 5"/>
+<path d="M46 20V165H321" fill="none" stroke="#183a52" stroke-width="2"/>
+<path fill="#cadde3" d="M48 139C115 138 132 74 164 48S235 30 314 21L314 62C234 66 212 59 181 90S121 162 48 160Z"/>
+<path class="trace" pathLength="1" d="M48 150C123 150 138 101 171 70S240 46 314 40" fill="none" stroke="#0f2439" stroke-width="4" stroke-linecap="round"/>
+<g fill="url(#signal)" stroke="#f8f6ef" stroke-width="1.5"><circle cx="61" cy="147" r="6"/><circle cx="90" cy="148" r="6"/><circle cx="117" cy="122" r="6"/><circle cx="144" cy="108" r="6"/><circle cx="170" cy="65" r="6"/><circle cx="195" cy="61" r="6"/><circle cx="225" cy="39" r="6"/><circle cx="255" cy="51" r="6"/><circle cx="288" cy="36" r="6"/><circle cx="314" cy="43" r="6"/></g>
+</svg>
+<h3>Predictive Modeling</h3><p>We use experimental measurements to predict how gene expression changes over time.</p>
+<p><a href="predictive-modeling.html#expression">Explore gene expression</a></p></section>
+<section>
+<svg viewBox="0 0 360 190" role="img" aria-label="Genetic circuit with a transient disturbance and a return to a stable response">
+<path d="M42 59H319" stroke="#b7c8ce" stroke-width="30" opacity=".5"/>
+<path d="M42 59H319M151 15V100" fill="none" stroke="#738e9f" stroke-dasharray="3 5"/>
+<path class="trace" pathLength="1" d="M42 59H133C146 59 146 99 161 99S181 38 201 38S219 68 239 68S255 56 269 56S279 59 319 59" fill="none" stroke="#b64e24" stroke-width="3.5" stroke-linecap="round"/>
+<g fill="none" stroke="#0f2439" stroke-linecap="round" stroke-linejoin="round"><path d="M36 149H324" stroke-width="3"/><path d="M65 149V111H100M90 101L101 111L90 121M293 149V115M276 115H310" stroke-width="5"/></g>
+<path d="M119 149A19 19 0 0 1 157 149Z" fill="#244761"/>
+<path d="M183 134H235L253 149L235 164H183Z" fill="#b64e24"/>
+</svg>
+<h3>Robust Design</h3><p>We design genetic circuits that can keep working as conditions change.</p>
+<p><a href="robust-design.html#reliability">Explore circuit reliability</a></p></section></div>
+<section class="news" aria-labelledby="latest"><div class="heading"><h2 id="latest">Recent highlights</h2><a class="more" href="people.html">Meet the group</a></div><div class="highlights"><article class="feature"><img src="photos/rna.webp" alt="Two researchers beside a poster on host RNA interference." /><div><div class="k">NSF award</div><h3>Why RNA circuits behave differently in cells</h3><p>An NSF grant supports our work with NIST to understand how a cell’s own RNA affects engineered circuits.</p>
+<p><a href="https://www.usu.edu/today/story/usu-researchers-aim-to-make-biological-engineering-more-predictable">Read the research story</a></p></div></article>
+<article class="feature"><img src="photos/student.webp" alt="Two presenters with a poster on variation in gene expression." /><div><div class="k">Undergraduate research</div><h3>Three awards for Zakery Archuletta</h3><p>Zakery studies why gene expression varies from cell to cell and how to capture that variation in computer models.</p>
+<p><a href="https://www.usu.edu/today/story/usu-engineering-student-wins-three-awards-for-synthetic-biology-research">Read Zakery’s story</a></p></div></article>
+<article class="feature"><img src="photos/iwbda.webp" alt="Two workshop participants holding a framed Allan Kuchinsky Scholarship certificate." /><div><div class="k">IWBDA 2026</div><h3>Allan Kuchinsky Scholarship</h3><p>Lukas Buecherl received the scholarship at the International Workshop on Bio-Design Automation in Boulder.</p>
+<p><a href="publications.html#talks">Explore our workshop talks</a></p></div></article></div></section>
+
+<div class="heading"><h2>Selected papers</h2><a href="publications.html" class="more">All publications</a></div><div id="selected"></div><aside class="invite"><div><div class="k">Kids’ Corner &nbsp; / &nbsp; Ages 8–12</div><h2>Catch a cell glowing</h2><p>Join Dot and Spark for three games. Take a photo, solve a mystery, and find out how long a signal can go missing.</p><a class="cta" href="kids.html">Play the games →</a></div><div class="friends" aria-hidden="true"></div></aside>
+<aside class="join"><article class="feature"><img src="photos/group.webp" alt="Four people in lab coats working together at a laboratory bench." /><div><div class="k">Logan, Utah</div><h3>Join the lab</h3><p><strong>We currently have no open positions.</strong> I’m always happy to hear from students who are interested in our research and would like to explore future opportunities.</p>
+<p><a href="join.html">What it’s like to work with us →</a></p></div></article></aside>
+
+</div><footer id="base"></footer></main>
+<script src="identity.js"></script><script src="nav.js"></script><script src="animation.js"></script><script src="papers.js"></script><script src="cells.js"></script><script>
+document.querySelector('.friends').innerHTML=cell(50,0)+cell(75,1)
+</script></body></html>

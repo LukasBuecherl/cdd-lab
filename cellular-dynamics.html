@@ -1,0 +1,52 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Cellular Dynamics | Cellular Dynamics and Design</title><link rel="icon" href="favicon.svg"><link rel="stylesheet" href="style.css"><link rel="stylesheet" href="lab.css"><link rel="stylesheet" href="research.css"><style>
+.project-heading{position:relative}
+.project-heading svg{width:1.4em;height:1.4em;position:absolute;right:calc(100% + .55em);top:-.075em}
+@media(max-width:960px){.project-heading{display:flex;align-items:flex-start;gap:.5em}.project-heading svg{position:static;flex:none}}
+@media(forced-colors:active){.project-heading svg{--accent:CanvasText}}
+</style></head>
+<body><a class="skip" href="#content">Skip to content</a><main><header id="mast"></header><div id="content" tabindex="-1">
+<div class="research-wrap">
+<div class="intro-pair"><div><div class="k"><a href="research.html">Research</a></div><h1 id="cellular-dynamics">Cellular Dynamics</h1>
+<p>Two cells can reach the same protein level at different times. If another process needs that protein earlier, the delay can change what happens next.</p></div><svg viewBox="0 0 360 190" role="img" aria-label="Three cells responding to the same signal at different times">
+<defs>
+<linearGradient id="mem" x1="0" x2=".6" y2="1"><stop stop-color="#f8fcfb"/><stop offset="1" stop-color="#afcad7"/></linearGradient>
+<radialGradient id="signal" cx=".3" cy=".2" r=".9"><stop stop-color="#ffd59e"/><stop offset=".5" stop-color="#d67642"/><stop offset="1" stop-color="#983611"/></radialGradient>
+<g id="bacterium">
+<rect x="-55" y="-25" width="110" height="50" rx="25" fill="url(#mem)" stroke="#153650" stroke-width="2.6"/>
+<rect x="-50" y="-20" width="100" height="40" rx="20" fill="none" stroke="#688ca2"/>
+<path d="M-32 4C-20 -18 -3 18 7 -3S35 12 20 9S4 -11 -8 2S-27 -12 -16 -12" fill="none" stroke="#305675" stroke-width="2"/>
+<g fill="#4a7289"><circle cx="-37" cy="-6" r="2"/><circle cx="-27" cy="12" r="2"/><circle cx="34" cy="-7" r="2"/><circle cx="6" cy="14" r="2"/></g></g>
+</defs>
+<g stroke="#b6c8ce" fill="none" stroke-dasharray="3 5"><circle cx="180" cy="95" r="80"/><circle cx="180" cy="95" r="57"/></g>
+<g transform="translate(107 85) rotate(-35)"><use href="#bacterium"/><circle cx="-4" cy="-9" r="5" fill="url(#signal)" class="pulse"/></g>
+<g transform="translate(242 59) rotate(21)"><use href="#bacterium"/><g fill="url(#signal)" class="pulse mid"><circle cx="-21" cy="6" r="5"/><circle cx="3" cy="-9" r="5"/><circle cx="33" cy="5" r="5"/></g></g>
+<g transform="translate(207 141) rotate(-12)"><use href="#bacterium"/><g fill="url(#signal)" class="pulse late"><circle cx="-35" cy="3" r="5"/><circle cx="-18" cy="-9" r="5"/><circle cx="-6" cy="11" r="5"/><circle cx="4" cy="-10" r="5"/><circle cx="16" cy="5" r="5"/><circle cx="32" cy="-5" r="5"/></g></g>
+</svg>
+</div>
+<section class="strand"><h2>Projects</h2><div><h3 id="timing" class="project-heading"><svg aria-hidden="true" focusable="false" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="16" cy="17.5" r="11.5"/><path d="M13 2h6m-3 0v4m9 3 2-2"/>
+<path stroke="var(--accent)" d="M16 10v8l5 3"/></svg><span>Timing in biological computation</span></h3>
+<p>In a model of the genetic circuit 0xF6, three combinations of signals all produced an ON response. The slowest took nearly four times as long as the fastest to reach 60 reporter molecules.</p>
+<p>The <a href="research.html#deadline-example">interactive figure</a> uses the times from Figure 6.8 of Lukas Buecherl’s dissertation. Inputs 100, 000 and 011 reached that threshold at 152, 260 and 574 simulation time units. Each digit marks a signal as present (1) or absent (0).</p>
+<p>A truth table gives all three the same answer. Would they arrive in the same order in living cells?</p>
+<h3 id="fungi" class="project-heading"><svg aria-hidden="true" focusable="false" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 28Q15 24 15 15T22 4M14 20Q5 18 5 10m10 5q8 1 11-6M9 17l1-11m9 9 2 6 6 3m-6-3 6-4"/>
+<g fill="var(--accent)" stroke="none"><circle cx="22" cy="4" r="2.5"/><circle cx="5" cy="10" r="2.5"/><circle cx="27" cy="24" r="2.5"/></g></svg><span>Electrical activity in fungal networks</span></h3>
+<p>A fungus grows as a network of branching threads called hyphae. Researchers have recorded electrical activity in fungi. What remains unclear is whether changes in voltage help distant branches respond together.</p>
+<p>In a W. M. Keck Foundation collaboration led by Erika Espinosa-Ortiz at Utah State, our group leads work on fluorescent indicators that change brightness with membrane voltage. Our goal is to see where electrical changes begin in <em>Neurospora crassa</em> and when they appear elsewhere in the network.</p>
+<p>Can we distinguish a signal traveling between branches from several branches responding independently to the same event?</p>
+<p><a href="https://www.linkedin.com/posts/activity-7483272061902139394-iJ4a">About the collaboration</a></p>
+<h3 id="rna" class="project-heading"><svg aria-hidden="true" focusable="false" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 27h3q5 0 5-5v-8a6.5 6.5 0 1 1 10 0v8q0 5 5 5h3"/>
+<path d="M12 15h8m-8 4h8m-8 4h8" stroke="var(--accent)"/></svg><span>RNA circuits inside cells</span></h3>
+<p>RNA strands can exchange binding partners to carry out logic in a test tube. Inside a cell, those strands encounter many other RNAs. Could competing interactions delay the circuit’s response?</p>
+<p>Zachary Hastings studies whether models that account for the cell’s own RNA can predict which circuits will slow down. We work with Zhen Zhang at Utah State and Samuel W. Schaffter at NIST.</p>
+<p><a href="https://www.nsf.gov/awardsearch/showAward?AWD_ID=2622710">Project funding</a> · <a href="publications.html#talks">Conference presentations</a></p>
+<h3 id="communities" class="project-heading"><svg aria-hidden="true" focusable="false" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="14" height="7" rx="3.5" transform="rotate(-30 10 8.5)"/>
+<circle cx="24" cy="10" r="4"/><circle cx="8" cy="22" r="5"/>
+<rect x="16" y="19" width="14" height="7" rx="3.5" transform="rotate(40 23 22.5)" stroke="var(--accent)"/></svg><span>Microbial communities across scales</span></h3>
+<p>Eric Matthews and collaborators compared DNA profiles from rotating algal biofilm reactors started from the same source. The dominant bacterial groups persisted from lab to pilot scale, while the mix of organisms with a cell nucleus varied more.</p>
+<p>Tracking bacteria alone would have missed those changes. How much of the difference comes from reactor size, and how much from outdoor conditions?</p></div></section><section class="strand"><h2>Selected work</h2><div><ul>
+<li><a href="https://geneticlogiclab.org/publication/buecherl-decoding-genetic-circuit-failures-2024/">Decoding Genetic Circuit Failures</a> · Buecherl, doctoral dissertation, 2024</li>
+<li><a href="https://doi.org/10.1186/s13036-026-00635-y">Rotating algal biofilm reactors retain core microbial communities during scale-up</a> · Matthews et al., 2026</li>
+</ul></div></section><section class="strand"><h2>People</h2><div><p><a href="people.html#lukas">Lukas Buecherl</a> · <a href="people.html#zachary">Zachary Hastings</a> · <a href="people.html#eric">Eric Matthews</a></p></div></section><div class="also"><span class="k">Other directions</span><a href="predictive-modeling.html">Predictive Modeling</a> <a href="robust-design.html">Robust Design</a></div>
+</div>
+</div><footer id="base"></footer></main>
+<script src="identity.js"></script><script src="nav.js"></script><script src="research.js"></script></body></html>

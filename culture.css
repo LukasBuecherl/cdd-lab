@@ -1,0 +1,44 @@
+.culture{max-width:1100px;margin:auto}
+.culture h1,.mentoring h1{font-size:clamp(2.5rem,4.6vw,4rem);margin:clamp(30px,4vw,60px) 0 28px}
+.culture h2,.mentoring h2{font-size:clamp(1.7rem,2.55vw,2.3rem);font-weight:400;margin:0 0 24px;line-height:1.16;text-wrap:balance}
+.culture>p:first-of-type{margin:0;max-width:none}
+.culture img{width:100%;object-fit:cover;display:block}
+.culture>p img{aspect-ratio:3.25;object-position:50% 30%}
+.culture>p:last-of-type{max-width:63ch;margin:clamp(24px,4vw,50px) auto;font-size:clamp(1.14rem,1.55vw,1.34rem)}
+.culture section{padding:clamp(36px,5vw,68px) 0;max-width:720px;margin:auto}
+.culture section p:last-child{margin-bottom:0}
+.culture blockquote{margin:22px 0;padding-left:22px;border-left:3px solid var(--accent);font:400 clamp(1.45rem,2.1vw,1.95rem)/1.32 Georgia,serif}
+.culture blockquote p{margin:0}
+#mentorship{border-top:1px solid var(--line);display:grid;grid-template-columns:1fr 44%;column-gap:7%;align-content:center;max-width:none}
+#mentorship>*{grid-column:1}
+#mentorship p{margin:0 0 16px}
+#mentorship blockquote{margin:0 0 24px}
+#mentorship p:last-child{grid-area:1/2/5/3;align-self:center;margin:0}
+#mentorship img{aspect-ratio:1.22;object-position:50% 35%}
+#jedi{background:#e8eff0;box-shadow:0 0 0 100vmax #e8eff0;clip-path:inset(0 -100vmax)}
+#jedi h2{max-width:29ch}
+.culture a,.mentoring a{font-weight:bold;text-decoration-thickness:1px}
+.culture a:hover,.mentoring a:hover{color:#8e3915}
+#together{padding-bottom:0}
+#together summary{font-size:1.08rem;line-height:1.45;list-style:none;display:flex;align-items:center;justify-content:space-between;gap:12px}
+#together summary::-webkit-details-marker{display:none}
+#together summary:after{content:"+";font:400 1.65rem/1 Inter;color:var(--accent)}
+#together details[open] summary:after{content:"−"}
+#together details:last-of-type{border-bottom:1px solid var(--line)}
+#reviews{border-bottom:1px solid var(--line)}
+#reviews blockquote{margin:0 0 14px}
+#reviews p:last-child a{font-size:1rem}
+#agreement{padding-bottom:12px}
+.mentoring{max-width:69ch;margin:42px auto;overflow-wrap:anywhere}
+.mentoring h1{margin-top:24px}
+.mentoring h2{border-top:1px solid var(--line);padding-top:32px;margin-top:48px}
+.mentoring h3{margin:30px 0 10px;line-height:1.32}
+.mentoring li{margin-bottom:16px}
+.mentoring :is(h2,h3){scroll-margin-top:20px}
+@media(max-width:800px){
+#mentorship{display:block}
+#mentorship p:last-child{margin-top:25px}
+#mentorship img{aspect-ratio:1.5}
+.culture>p img{aspect-ratio:1.65;object-position:50% 42%}
+}
+@media print{#mast,#base,.skip,.mentoring>a{display:none}.mentoring{font-size:11pt}h2,h3{break-after:avoid}}

@@ -1,0 +1,88 @@
+#mast{gap:18px}#mast .brand{text-decoration:none}#mast strong{font-size:clamp(21px,2vw,26px)}
+#mast nav{gap:clamp(16px,1.8vw,28px);font-size:1rem}
+#mast nav a{padding:9px 0;font-weight:700}
+#mast [aria-current]{color:var(--accent);box-shadow:0 3px var(--accent)}
+#mast nav a:last-child{color:var(--accent)}
+#base{margin-top:42px}
+.lead{padding:clamp(42px,6vw,84px) 0 42px;max-width:925px}
+.lead p,.hero p{font-size:clamp(1.13rem,1.65vw,1.38rem);max-width:64ch}
+.lead h1{font-size:clamp(2.5rem,5vw,4.7rem);margin:14px 0}
+.lead p{margin:0}.story,.paper{border-top:1px solid var(--line);display:grid;grid-template-columns:30% 1fr;gap:6%;padding:36px 0}
+.story h2{font-size:clamp(1.6rem,2.55vw,2.4rem);margin:10px 0}
+.story p,.paper p{max-width:68ch;margin:0 0 16px}
+.story p:last-child,.paper p:last-child{margin-bottom:0}
+.story h3,.paper h3{margin:0 0 10px;line-height:1.26;letter-spacing:-.025em;font-size:clamp(1.25rem,2vw,1.65rem)}
+.story h3:not(:first-child){margin-top:28px}
+.story a,.more{font-weight:bold;color:var(--accent)}
+.story a:hover,.more:hover,.paper a:hover{color:var(--ink);text-decoration:underline}
+.links{display:flex;flex-wrap:wrap;gap:12px 25px}
+.paper{grid-template-columns:20% 1fr;gap:4%;padding:26px 0}
+.paper h3 a{text-decoration-thickness:1px}
+.meta,.year small{display:block;color:#384e65;font-size:1rem;margin:4px 0 10px;font-weight:400}
+.year{font-size:1.35rem;font-weight:bold;color:var(--accent)}
+.filters{display:flex;align-items:end;gap:14px;flex-wrap:wrap}
+.filters label{font-size:1rem;font-weight:bold;flex:1}.filters label:first-child{flex:2}
+.filters input,.filters select{margin-top:5px;width:100%;display:block;background:transparent;padding:10px;color:var(--ink);border:1px solid #5c7084;border-radius:7px;font:inherit;font-weight:400;min-height:50px}
+.filters button{min-height:50px}#count{margin:20px 0;font-size:1rem;color:var(--accent)}
+.heading{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;justify-content:space-between;margin:38px 0 22px}
+.heading h2{margin:0;font-size:clamp(1.85rem,3vw,2.5rem)}
+.invite{margin:32px 0 55px}.story .k{font-size:.9375rem}.bio{line-height:1.62}
+@media(max-width:1150px){#mast{align-items:flex-start;flex-direction:column;gap:10px}}
+@media(max-width:760px){.story,.paper{grid-template-columns:1fr;gap:10px;padding:24px 0}.year small{display:inline;margin-left:12px}.filters label:first-child{flex-basis:100%}.filters label{flex-basis:42%}.filters button{width:100%}#mast nav{gap:3px 17px}#mast nav a{font-size:1rem}#mast small{font-size:.9375rem}#base{gap:16px}.heading{margin-top:28px}.lead{padding:32px 0}.story h2{margin-bottom:3px}}
+.sync{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;font-size:1rem;gap:4px 16px;padding:12px 18px;background:#eff2f5;border-radius:12px;margin-bottom:22px}.sync a{font-weight:bold}.sync .link{font-weight:700;color:var(--ink)}
+.highlights{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px 3%;margin:16px 0 52px}
+.highlights .story{display:block;border-top:3px solid var(--accent);padding:20px 0 0}
+.highlights .story:nth-child(2){border-color:var(--ink)}
+.highlights .story h2{font-size:clamp(1.35rem,2vw,1.7rem);margin-bottom:14px}
+.highlights .bio{font-size:1.04rem;line-height:1.55}.highlights a{display:block;margin-top:12px}
+.experiment{display:grid;grid-template-columns:1.15fr 1fr;gap:5%;align-items:center;margin-bottom:50px}
+.experiment figure{min-width:0}.settings{padding:clamp(20px,3vw,40px);background:#eff2f5;border-radius:22px}
+.settings h2{font-size:clamp(1.6rem,2.4vw,2rem);margin:0 0 24px}
+.settings label{display:flex;justify-content:space-between;font-weight:bold;gap:6px;flex-wrap:wrap}
+.settings output{font-variant-numeric:tabular-nums;color:var(--ink)}
+.settings input{width:100%;margin:0 0 14px;min-height:44px;accent-color:var(--accent)}
+.settings .link:hover{color:var(--ink);background:transparent}
+#reading{border-top:1px solid #96a7b7;padding-top:16px;font-weight:bold;margin:0 0 16px}
+@media(max-width:1300px){#mast{flex-direction:column;align-items:flex-start;gap:12px}}
+@media(max-width:850px){.highlights,.experiment{grid-template-columns:1fr;gap:22px}.highlights .story{padding-top:16px}.experiment .plot svg text{font-size:25px}}
+
+.areas{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4%;padding-bottom:24px}
+.areas section{border-top:1px solid var(--line);padding-top:18px;display:flex;flex-direction:column;align-items:start}
+.areas .k{color:var(--ink)}
+.areas h3{margin:8px 0 18px;font-size:clamp(1.45rem,2.4vw,2.05rem);line-height:1.15;letter-spacing:-.04em}
+.areas p{margin:0 0 14px;max-width:62ch}
+.areas p:last-child{margin:auto 0 0;padding-top:8px}
+.areas a{color:var(--accent);font-weight:700}
+.areas a:hover{color:var(--ink)}
+@media(max-width:940px){.areas{grid-template-columns:1fr;gap:26px}}
+.filters label,.experiment>*{min-width:0}
+.filters input::placeholder{color:#46586a;opacity:1}
+@media(max-width:540px){.filters label{flex-basis:100%}}
+/* Keep axis labels legible when the graph scales down to phone width. */
+@media(max-width:420px){
+ main :is(.hero,.experiment) .plot svg text{font-size:32px}
+ main :is(.hero,.experiment) .plot svg text[x="187"]{font-size:35px}
+ main .plot svg path[stroke-width="4"]{stroke-width:5}
+}
+
+.direction details{margin-top:22px;border-bottom:1px solid var(--line);padding:0}
+.direction details+details{margin-top:0;border-top:0}
+.direction summary{scroll-margin-top:24px;padding:16px 0;color:var(--accent);font-size:1.2rem}
+.direction summary:hover{text-decoration:underline;text-underline-offset:5px}
+.direction details[open] summary{color:var(--ink)}
+.direction details[open]{padding-bottom:22px}
+.direction .bio{min-width:0}
+.direction li{margin-bottom:10px}
+.direction ul{padding-left:1.25em}
+.timing{max-width:610px;margin:24px 0 32px}
+.timing figcaption{text-align:left;margin-bottom:20px}
+.timing figcaption strong{display:block;font-size:1.2rem}
+.timing .settings{margin-top:16px;padding:20px}
+.direction .timing #outcome{font-size:1rem;margin:0}
+@media(max-width:760px){.direction{grid-template-columns:minmax(0,1fr)}}
+.timing .settings input{margin-top:8px}
+
+#mast nav{justify-content:flex-start;column-gap:clamp(14px,1.35vw,22px)}
+#mast nav a{white-space:nowrap}
+#base{flex-wrap:wrap}
+@media(min-width:1301px) and (max-width:1450px){#mast nav{column-gap:14px}#mast .brand small{font-size:.92rem}}

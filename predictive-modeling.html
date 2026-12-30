@@ -1,0 +1,38 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Predictive Modeling | Cellular Dynamics and Design</title><link rel="icon" href="favicon.svg"><link rel="stylesheet" href="style.css"><link rel="stylesheet" href="lab.css"><link rel="stylesheet" href="research.css"><style>
+.project-heading{position:relative}
+.project-heading svg{width:1.4em;height:1.4em;position:absolute;right:calc(100% + .55em);top:-.075em}
+@media(max-width:960px){.project-heading{display:flex;align-items:flex-start;gap:.5em}.project-heading svg{position:static;flex:none}}
+@media(forced-colors:active){.project-heading svg{--accent:CanvasText}}
+</style></head>
+<body><a class="skip" href="#content">Skip to content</a><main><header id="mast"></header><div id="content" tabindex="-1">
+<div class="research-wrap">
+<div class="intro-pair"><div><div class="k"><a href="research.html">Research</a></div><h1 id="predictive-modeling">Predictive Modeling</h1>
+<p>When two models fit the same observation, what should we measure next? We use the differences between their predictions to decide when to look.</p></div>
+<svg viewBox="0 0 360 190" role="img" aria-label="Illustrative measurements around a predicted response, with a shaded uncertainty band">
+<path d="M46 40H318M46 95H318M46 150H318M110 22V165M180 22V165M250 22V165" fill="none" stroke="#b7c8ce" stroke-dasharray="3 5"/>
+<path d="M46 20V165H321" fill="none" stroke="#183a52" stroke-width="2"/>
+<path fill="#cadde3" d="M48 139C115 138 132 74 164 48S235 30 314 21L314 62C234 66 212 59 181 90S121 162 48 160Z"/>
+<path class="trace" pathLength="1" d="M48 150C123 150 138 101 171 70S240 46 314 40" fill="none" stroke="#0f2439" stroke-width="4" stroke-linecap="round"/>
+<g fill="#b64e24" stroke="#f8f6ef" stroke-width="1.5"><circle cx="61" cy="147" r="6"/><circle cx="90" cy="148" r="6"/><circle cx="117" cy="122" r="6"/><circle cx="144" cy="108" r="6"/><circle cx="170" cy="65" r="6"/><circle cx="195" cy="61" r="6"/><circle cx="225" cy="39" r="6"/><circle cx="255" cy="51" r="6"/><circle cx="288" cy="36" r="6"/><circle cx="314" cy="43" r="6"/></g>
+</svg>
+</div>
+<section class="strand"><h2>Projects</h2><div><h3 id="expression" class="project-heading"><svg aria-hidden="true" focusable="false" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4v23h25M8 23C10 10 15 7 28 7"/>
+<path stroke="var(--accent)" d="M8 23Q15 12 28 11" stroke-dasharray="3 4"/></svg><span>Gene expression over time</span></h3>
+<p>Imagine doubling both the rate at which a cell makes a protein and the rate constant for its loss. In a simple model, the final protein level stays the same because it depends on the ratio of those rates.</p>
+<p>The faster response reaches half its final level in half the time. A measurement during that rise can separate two explanations that look identical at the end. When is the difference largest?</p>
+<p><a href="models.html#sampling">Try the sampling model</a></p>
+<h3 id="inference" class="project-heading"><svg aria-hidden="true" focusable="false" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 25C16 25 14 7 29 7"/>
+<g stroke="none" fill="var(--accent)"><circle cx="6" cy="20" r="2.3"/><circle cx="13" cy="23" r="2.3"/><circle cx="16" cy="11" r="2.3"/><circle cx="22" cy="14" r="2.3"/><circle cx="26" cy="4" r="2.3"/></g></svg><span>Inferring rates from measurements</span></h3>
+<p>A model can reproduce a fluorescence curve even when several combinations of rates fit the observations. Those combinations may predict different responses later.</p>
+<p>Zachary Hastings studies how models of gene expression can help estimate rates from growth and fluorescence measurements. One way to test an estimate is to set aside the last part of the time course. Can the model predict those observations using only the earlier ones?</p>
+<h3 id="variability" class="project-heading"><svg aria-hidden="true" focusable="false" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="16" cy="9" r="6.5"/><circle cx="8.5" cy="22.5" r="6.5"/><circle cx="23.5" cy="22.5" r="6.5"/>
+<g stroke="none" fill="var(--accent)"><circle cx="16" cy="9" r="2.6"/><circle cx="8.5" cy="22.5" r="1.45"/><circle cx="23.5" cy="22.5" r="4"/></g></svg><span>Variation from cell to cell</span></h3>
+<p>The same average fluorescence could describe cells that are all equally bright or a mix of bright and dim cells. The average alone cannot distinguish the two populations.</p>
+<p>Zakery Archuletta’s undergraduate project asks how much gene expression varies when a promoter is continuously active. Can a model reproduce both the average and the spread of responses?</p>
+<p><a href="https://www.usu.edu/today/story/usu-engineering-student-wins-three-awards-for-synthetic-biology-research">Read about Zakery’s research</a></p></div></section><section class="strand"><h2>Selected work</h2><div><ul>
+<li><a href="https://doi.org/10.1021/acssynbio.3c00708">Evaluating the Contribution of Model Complexity in Predicting Robustness in Synthetic Genetic Circuits</a> · Buecherl, Myers and Fontanarrosa, 2024</li>
+<li><a href="publications.html#talks">Physics Informed Inference of Gene Expression Kinetics Using bioCRNpyler</a> · Hastings and Buecherl, conference presentation, 2026</li>
+</ul></div></section><section class="strand"><h2>People</h2><div><p><a href="people.html#lukas">Lukas Buecherl</a> · <a href="people.html#zachary">Zachary Hastings</a> · <a href="people.html#zakery">Zakery Archuletta</a></p></div></section><div class="also"><span class="k">Other directions</span><a href="cellular-dynamics.html">Cellular Dynamics</a> <a href="robust-design.html">Robust Design</a></div>
+</div>
+</div><footer id="base"></footer></main>
+<script src="identity.js"></script><script src="nav.js"></script><script src="research.js"></script></body></html>

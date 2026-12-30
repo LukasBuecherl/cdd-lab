@@ -1,0 +1,83 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Publications | Cellular Dynamics &amp; Design</title><link rel="icon" href="favicon.svg"><link rel="stylesheet" href="style.css"><link rel="stylesheet" href="lab.css">
+<style>
+.lead p a,.highlights-pub a,#open a,.meta a{font-weight:bold;color:var(--accent)}
+.lead p{font-size:1.05rem}
+.highlights-pub,#open{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));column-gap:3%;row-gap:1rem}
+.highlights-pub article{display:flex;flex-direction:column;border-top:1px solid var(--line)}
+.highlights-pub svg{max-width:370px;margin:12px auto;color:var(--ink);font:700 16px Inter,sans-serif}
+.highlights-pub h3{margin:0;font:700 clamp(1.42rem,2.1vw,1.9rem)/1.2 Inter,sans-serif;letter-spacing:-.03em}
+.highlights-pub p{margin:0 0 1rem}
+.highlights-pub h3+p{font-size:1rem;margin-top:.7rem;color:#384e65}
+.highlights-pub p:last-child{margin-top:auto;font-size:1rem}
+#all,#open{margin:3rem 0;border-top:1px solid var(--line);padding-top:1.4rem}
+#open h2{grid-column:1/-1;margin-bottom:0}
+#open p{margin:0;line-height:1.65}
+#open a{display:inline-block;margin-bottom:.6rem}
+#all>p{max-width:75ch}
+#all .filters{display:grid;grid-template-columns:2fr 1.4fr 1fr 1.6fr auto}
+#all .paper>div{min-width:0;overflow-wrap:anywhere}
+#more[hidden]{display:none}
+#more{margin-top:1rem}
+#refresh:hover{background:transparent;text-decoration-thickness:2px}#sync{max-width:100%}
+@media(max-width:1050px){#all .filters{grid-template-columns:1fr 1fr}#all .filters label:first-child{grid-column:1/-1}}
+@media(max-width:880px){.highlights-pub,#open{grid-template-columns:1fr;gap:1.4rem}.highlights-pub svg{max-width:305px}}
+@media(max-width:560px){#all .filters{grid-template-columns:1fr}h2{font-size:2rem}}
+</style></head>
+<body><a class="skip" href="#content">Skip to content</a><main><header id="mast"></header><div id="content" tabindex="-1">
+<section class="lead"><h1 id="publications">Publications</h1>
+<p><a href="#all">All publications ↓</a> · <a href="#open">Open research ↓</a></p></section>
+<section aria-labelledby="features"><h2 id="features">Selected publications</h2>
+<div class="highlights-pub">
+<article>
+<svg viewBox="0 0 340 164" role="img" aria-label="A brief dip between two measurements with identical readings. Illustrative signal.">
+<path d="M24 39H316M24 118H316" stroke="#a6b8bf" stroke-dasharray="4 5"/>
+<path d="M124 19H214V132H124Z" fill="#f3e1cf"/>
+<path d="M24 39H115C146 39 134 117 168 117S194 39 226 39H316" fill="none" stroke="#0f2439" stroke-width="4"/>
+<g fill="#b64e24" stroke="#f8f6ef" stroke-width="2"><circle cx="47" cy="39" r="8"/><circle cx="293" cy="39" r="8"/></g>
+<g fill="currentColor" text-anchor="middle"><text x="47" y="151">Start</text><text x="168" y="151">Glitch</text><text x="293" y="151">End</text></g></svg>
+<h3>What happens before a circuit settles?</h3><p><em>ACS Synthetic Biology · 2021</em></p>
+<p>A genetic circuit can briefly switch to the wrong output and still finish in the right state. We compared three designs to estimate how often that happens. A final measurement alone can miss the glitch.</p>
+<p><a href="https://doi.org/10.1021/acssynbio.1c00159">Read the paper ↗</a> · <a href="models.html#interruptions">Explore timing</a></p></article>
+<article>
+<svg viewBox="0 0 340 164" role="img" aria-label="Five models point to the same circuit design.">
+<g fill="none" stroke="#52758a" stroke-width="2.5"><path d="M44 69C44 110 170 76 170 119M107 69Q107 91 142 94T170 119M170 69V119M233 69Q233 91 198 94T170 119M296 69C296 110 170 76 170 119"/></g>
+<g fill="#dbe8eb" stroke="#173951" stroke-width="2.5"><circle cx="44" cy="51" r="18"/><circle cx="107" cy="51" r="18"/><circle cx="170" cy="51" r="18"/><circle cx="233" cy="51" r="18"/><circle cx="296" cy="51" r="18"/></g>
+<path d="M141 111H184L200 123L184 135H141Z" fill="#b64e24"/>
+<g fill="currentColor" text-anchor="middle"><text x="170" y="20">Five models</text><text x="170" y="158">One choice</text></g></svg>
+<h3>How much detail does a model need?</h3><p><em>ACS Synthetic Biology · 2024</em></p>
+<p>Five models agreed on which of three circuit designs was most reliable. Estimating how much better it was required more precise information about the parts. The right model depends on the decision you need to make.</p>
+<p><a href="https://doi.org/10.1021/acssynbio.3c00708">Read the paper ↗</a> · <a href="robust-design.html#reliability">Compare designs</a></p></article>
+<article>
+<svg viewBox="0 0 340 164" role="img" aria-label="One collection of 88 test cases available in two model formats, SBML and PRISM.">
+<path d="M170 75V94M81 118V94H259V118" fill="none" stroke="#52758a" stroke-width="2.5"/>
+<g stroke="#0f2439" stroke-width="2"><rect x="105" y="12" width="130" height="52" rx="6" fill="#b8d2dc"/><rect x="99" y="19" width="130" height="52" rx="6" fill="#dbe8eb"/><rect x="93" y="26" width="130" height="52" rx="6" fill="#f8f6ef"/></g>
+<g fill="currentColor" text-anchor="middle"><text x="158" y="59" style="font-size:21px">88 cases</text><text x="81" y="145">SBML</text><text x="259" y="145">PRISM</text></g>
+<path d="M71 110L81 120L91 110M249 110L259 120L269 110" fill="none" stroke="#b64e24" stroke-width="3"/></svg>
+<h3>How can we compare prediction tools?</h3><p><em>Journal of Integrative Bioinformatics · 2026</em></p>
+<p>We assembled 88 test cases, each pairing a biological model with a precise question about its behavior. Researchers can now check whether different tools give the same answer to the same question.</p>
+<p><a href="https://doi.org/10.1515/jib-2026-0002">Read the paper ↗</a> · <a href="https://github.com/fluentverification/CaseStudies_StochasticModelChecking">Get the models ↗</a></p></article>
+</div></section>
+<section id="all"><h2>All publications</h2>
+<p>Work by Lukas Buecherl and collaborators, including papers published before the lab opened at Utah State. Public ORCID records with a DOI and year supplement the list. Preprints are excluded.</p>
+<div class="sync"><a href="https://orcid.org/0000-0002-4844-6605">ORCID ↗</a><span role="status" id="sync"></span><button class="link" id="refresh">Refresh ORCID</button></div>
+<div class="filters"><label>Search<input type="search" id="query" placeholder="Title, lead author or venue"></label><label>Research area<select id="topic"><option value="">All areas</option></select></label><label>Year<select id="year"><option value="">All years</option></select></label><label>Publication type<select id="kind"><option value="">All types</option></select></label><button id="clear">Clear filters</button></div>
+<div id="count" role="status"></div><div id="list"></div><button hidden id="more" aria-controls="list">Show all results</button>
+<noscript>Enable JavaScript for the searchable list or use the ORCID link above.</noscript>
+</section>
+<section class="story" id="talks"><div><div class="k">IWBDA · June 2026</div><h2>Student presentations</h2></div><div class="bio"><h3 id="zachary-hastings--boulder-colorado">Zachary Hastings · Boulder, Colorado</h3>
+<p><strong>Host Aware Design of Cellular ctRSD Circuits</strong><br />
+Zachary Hastings, Zoila Jurado, Bingqing Hu, Zhen Zhang, Samuel W. Schaffter and Lukas Buecherl</p>
+<p><strong>Physics Informed Inference of Gene Expression Kinetics Using bioCRNpyler</strong><br />
+Zachary Hastings and Lukas Buecherl</p>
+<p><a href="https://www.iwbdaconf.org/">IWBDA workshop and proceedings ↗</a></p></div></section>
+<section id="open"><h2 id="open-research">Open research</h2>
+<p><a href="https://github.com/fluentverification/CaseStudies_StochasticModelChecking"><strong>Benchmark library ↗</strong></a><br />
+Download the 88 cases in SBML and PRISM, along with the questions used to test each model.</p>
+<p><a href="https://github.com/MyersResearchGroup/iBioSim"><strong>iBioSim ↗</strong></a><br />
+Explore the simulation software we used to follow circuit behavior over time.</p>
+<p><a href="https://staminachecker.org/"><strong>STAMINA ↗</strong></a><br />
+Try the model checker we used to estimate the chance of a glitch.</p></section>
+<div class="links"><a href="https://scholar.google.com/citations?user=yzEwB40AAAAJ">Google Scholar ↗</a></div>
+</div><footer id="base"></footer></main>
+<script src="identity.js"></script><script src="nav.js"></script><script src="snapshot.js"></script><script src="orcid.js"></script><script src="papers.js"></script></body></html>

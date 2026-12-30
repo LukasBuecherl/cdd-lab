@@ -1,0 +1,95 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Kids’ Corner | Lab home</title><link rel="icon" href="favicon.svg"><link rel="stylesheet" href="style.css">
+<style>
+.kids .switch{gap:10px}
+.switch button,#choices button,#next{border-radius:14px;min-height:48px}
+.switch button{flex:1}
+.scene,.controls,.arena>*{min-width:0}
+.scene{background:radial-gradient(circle at 50% 40%,#fffdf7,#e2edf0 86%)}
+#pair .bar{outline:1px solid #728494}
+#feedback{color:var(--ink);font-weight:400}
+#feedback:empty{margin:0}
+#feedback strong{color:var(--accent)}
+#photos{display:flex;gap:6px;justify-content:center;flex-wrap:wrap}
+#photos:empty,#beats:empty{display:none}
+#photos span{padding:5px 9px;border-radius:9px;background:#fffdf6;border:1px solid #8096a5;font-size:1rem}
+#photos b{display:block}
+#photos .found{border:2px solid var(--accent)}
+#beats{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;max-width:390px;width:100%;margin:auto}
+#beats span{background:var(--ink);color:var(--paper);border:2px solid var(--ink);border-radius:9px;padding:5px 0}
+#beats .off{border-style:dashed;background:#fffdf8;color:var(--ink)}
+#beats small{display:block;font-size:.95rem}
+#meter{font-size:1rem}
+#choices button{flex:1;white-space:normal}
+#choices button[aria-disabled=true]{cursor:default}
+#choices button[aria-pressed=true]{box-shadow:0 0 0 2px var(--paper),0 0 0 4px var(--accent)}
+#goal:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
+.kids summary{padding:9px 0}
+.kids details a,.kids .below a{font-weight:bold}
+.kids table{border-collapse:collapse;width:min(100%,660px);table-layout:fixed;font-size:1rem}
+.kids th,.kids td{border:1px solid #718597;text-align:left;padding:.45em;overflow-wrap:anywhere}
+.kids td{overflow:hidden}
+.kids .below button:hover{background:transparent;color:var(--ink)}
+@media(max-width:750px){.kids .switch{gap:5px}.switch button{padding:6px 3px;line-height:1.2;min-height:56px}.scene{padding:14px 8px}#photos span{font-size:.92rem;padding:4px}#pair svg{max-width:104px}.kids table{font-size:.92rem}}
+@media(prefers-reduced-motion:no-preference){#pair svg{animation:appear .32s ease-out}@keyframes appear{from{transform:translateY(4px) scale(.97)}to{transform:none}}}
+@media(forced-colors:active){button[aria-pressed=true]{outline:3px double Highlight}#beats span{border-color:CanvasText}}
+@media print{.kids>#content[id]{display:block!important}.skip,.kids #content>*:not(#teacher){display:none!important}.kids #teacher{font:11pt/1.26 Inter,sans-serif;border:0;padding:0}.kids #teacher p{margin:9pt 0;max-width:none}.kids #teacher summary{display:none}.kids table{font-size:10pt}.kids #teacher h3{margin:0 0 8pt}}
+</style></head>
+<body><a class="skip" href="#content">Skip to content</a><main class="kids">
+<header><a class="brand" href="index.html"><img data-mark alt="" width="47" height="47"><strong>Kids’ Corner</strong></a><nav><a href="index.html">Lab home</a><a href="learn.html">Education</a><a href="#teacher">For educators</a></nav></header><div id="content" tabindex="-1">
+<section class="intro"><div class="k">Ages 8–12 &nbsp; / &nbsp; Three science games</div>
+<h1 id="catch-a-cell-glowing">Catch a cell glowing</h1>
+<p>Meet Dot and Spark. They’re pretend cells that make a glowing protein. They start dark and end up just as bright as each other. Can you catch them looking different?</p></section>
+<div class="switch" role="group" aria-label="Choose a game"><button aria-pressed="true" id="photo">Photo Hunt</button><button aria-pressed="false" id="match">Mystery Cell</button><button aria-pressed="false" id="watch">Signal Watch</button></div>
+<section class="arena" id="play" aria-labelledby="goal">
+<div class="scene"><div id="clock"></div><div id="pair"></div><div id="beats"></div><div id="meter"></div><div id="photos"></div></div>
+<div class="controls"><div id="round" class="k"></div><h2 id="goal" tabindex="-1"></h2><p id="hint"></p>
+<div id="choices" role="group" aria-labelledby="goal"></div><div id="feedback" role="status" aria-atomic="true"></div><button id="next" hidden></button></div>
+</section>
+<noscript>Turn on JavaScript to play. You can still read the explanations and use the activity guide below.</noscript>
+<div class="below"><button class="link" id="reset">↻ Restart this game</button><a href="#math">How does it work?</a></div>
+<details id="math"><summary>How does it work?</summary><h3 id="why-does-spark-pull-ahead">Why does Spark pull ahead?</h3>
+<p>Imagine two cups with tiny holes in the bottom. Water pours into Spark’s cup faster, but it leaks out faster, too. At first, Spark’s cup fills more quickly. Eventually, both cups settle at the same level.</p>
+<p>In our game, the cells make and lose a protein that glows under special light. The more of it they have, the brighter they look. The game rounds each reading to the nearest whole percent. A reading of 50% means halfway to full brightness.</p>
+<h3 id="how-do-i-compare-photos">How do I compare photos?</h3>
+<p>Subtract Dot’s number from Spark’s. If Spark reads 75% and Dot reads 50%, the gap is 25 percentage points. Try taking a photo very late. What happens to the gap?</p>
+<h3 id="why-can-a-signal-blink-off-without-stopping-a-cell">Why can a signal blink off without stopping a cell?</h3>
+<p>In Signal Watch, Spark can wait a little while for Dot’s message to come back. If Spark can wait two beats, a two-beat pause is fine. A third missing beat makes Spark stop. Real cells can respond to signals in many different ways. This is one simple rule to explore.</p>
+<p><a href="models.html#sampling">Try the timing model →</a> · <a href="models.html#interruptions">Try the signal model →</a></p></details>
+<details id="teacher"><summary>For educators · 10-minute activity</summary>
+<h3 id="catch-a-cell-glowing--ages-812">Catch a cell glowing · Ages 8–12</h3>
+<p><strong>Goal</strong> — Use measurements from two times to explain how cells that finish equally bright can brighten at different speeds.</p>
+<p><strong>You’ll need</strong> one screen per pair or a shared classroom display, paper and a pencil. The games run in the browser without saving students’ answers.</p>
+<p><strong>Predict · 2 minutes</strong><br />
+Ask, “If two cells finish equally bright, did they brighten at the same speed?” Have each child choose an early, middle or late photo and explain their prediction.</p>
+<p><strong>Investigate · 6 minutes</strong><br />
+In Photo Hunt, one partner picks a time and the other records both readings. Swap roles. Compare a middle photo with a late one. In Mystery Cell, try the last photo first. Ask which other photo would help and why.</p>
+<table>
+<thead>
+<tr class="header">
+<th>Photo time</th>
+<th>Dot (%)</th>
+<th>Spark (%)</th>
+<th>Gap (points)</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Middle</td>
+<td>______</td>
+<td>______</td>
+<td>______</td>
+</tr>
+<tr class="even">
+<td>Late</td>
+<td>______</td>
+<td>______</td>
+<td>______</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Explain · 2 minutes</strong><br />
+Two seedlings are each 10 cm tall on Friday. On Tuesday, one was 3 cm tall and the other was 7 cm. Which grew more between Tuesday and Friday? Could Friday’s photo alone tell you?</p>
+<p><strong>Teacher key</strong> — The first grew 7 cm and the second 3 cm. Friday’s photo alone cannot show how much either grew. Listen for students using both measurements to support their answer.</p>
+<p><strong>Optional extension</strong> — Play Signal Watch. Ask partners to draw a message with two missing beats. Would Spark keep going if it could wait one beat? What about two? The same pause can have different consequences.</p><button onclick="window.print()">Print activity guide</button></details>
+</div><footer><a href="index.html" data-lab></a><a href="models.html">Educational Playground →</a></footer>
+</main><script src="identity.js"></script><script src="cells.js"></script><script src="games.js"></script></body></html>

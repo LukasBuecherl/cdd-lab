@@ -1,0 +1,29 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>A circuit can give the right answer too late. | Cellular Dynamics and Design</title><link rel="icon" href="favicon.svg"><link rel="stylesheet" href="style.css"><link rel="stylesheet" href="lab.css"><link rel="stylesheet" href="research.css"><style>
+.project-heading{position:relative}
+.project-heading svg{width:1.4em;height:1.4em;position:absolute;right:calc(100% + .55em);top:-.075em}
+@media(max-width:960px){.project-heading{display:flex;align-items:flex-start;gap:.5em}.project-heading svg{position:static;flex:none}}
+@media(forced-colors:active){.project-heading svg{--accent:CanvasText}}
+</style></head>
+<body><a class="skip" href="#content">Skip to content</a><main><header id="mast"></header><div id="content" tabindex="-1">
+<div class="research-wrap">
+<div class="intro-pair"><div><div class="k">Research</div><h1 id="a-circuit-can-give-the-right-answer-too-late">A circuit can give the right answer too late.</h1>
+<p>Electrical engineers ask when a signal arrives and how long it lasts. We ask the same questions inside living cells.</p>
+<p>In this genetic circuit model, three input combinations should all turn the output on. <strong>Move the deadline</strong> to see how many get there in time.</p>
+<p><a href="cellular-dynamics.html#timing">Where do these times come from?</a></p></div><figure class="study" id="deadline-example" data-example="clock">
+<figcaption>Time to reach 60 molecules <small>Model · 0xF6</small></figcaption>
+<div class="drawing"></div>
+<div class="adjust" hidden><label for="deadline">Deadline <span>300</span></label>
+<input id="deadline" type="range" min="0" max="650" step="1" value="300" aria-describedby="unit1"></div>
+<div id="unit1" class="units">Dashed line = deadline in simulation time units</div>
+<output for="deadline">By time 300, inputs 100 and 000 reach the threshold. Input 011 takes until time 574.</output>
+</figure>
+</div>
+<section class="strand"><h2>Research directions</h2><div><h3 id="cellular-dynamics"><a href="cellular-dynamics.html">Cellular Dynamics</a></h3>
+<p>How do signals travel through a cell or across a living network? We study timing in genetic circuits and <a href="cellular-dynamics.html#fungi">electrical activity in fungi</a>.</p>
+<h3 id="predictive-modeling"><a href="predictive-modeling.html">Predictive Modeling</a></h3>
+<p>What can a fluorescence measurement tell us about the processes that produced it? We look for measurements that distinguish competing explanations.</p>
+<h3 id="robust-design"><a href="robust-design.html">Robust Design</a></h3>
+<p>What counts as a failure? We compare genetic circuits under changing conditions and develop tools for sharing their designs.</p></div></section>
+</div>
+</div><footer id="base"></footer></main>
+<script src="identity.js"></script><script src="nav.js"></script><script src="research.js"></script></body></html>

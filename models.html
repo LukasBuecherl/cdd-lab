@@ -1,0 +1,56 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Educational Playground | Cellular Dynamics &amp; Design</title><link rel="icon" href="favicon.svg"><link rel="stylesheet" href="style.css"><link rel="stylesheet" href="lab.css"><link rel="stylesheet" href="research.css"><style>
+.lead p+p{margin-top:1rem;font-size:1.05rem}
+.lead a,summary{color:var(--accent);font-weight:bold}
+summary{padding:10px 0}
+summary:hover{text-decoration:underline}
+.story details p{margin-top:1rem}
+#sampling{margin:0 auto 2rem;scroll-margin-top:1rem}
+#sampling h2,.younger h2{font-size:clamp(1.7rem,3vw,2.6rem)}
+#sampling>p{max-width:65ch}
+.younger{border-top:1px solid var(--line);padding:2rem 0}
+</style></head>
+<body><a class="skip" href="#content">Skip to content</a><main><header id="mast"></header><div id="content" tabindex="-1">
+<section class="lead"><div class="k"><a href="learn.html">← Education</a></div><h1 id="educational-playground">Educational Playground</h1>
+<p>Make a prediction, move a slider, and see what changes.</p>
+<p><a href="#sampling">When should you measure a cell?</a> · <a href="#interruptions">Does a brief interruption matter?</a></p></section>
+<section id="sampling"><div class="k">Experiment 1 · Simulated responses</div>
+<h2>When should you measure a cell?</h2>
+<p>Two cells reach the same protein level at different speeds. Choose a time when you think the gap is largest. Check your guess with “Find the widest gap.” If the faster cell speeds up even more, would you measure earlier or later?</p>
+<div class="experiment">
+<figure><div class="plot"></div><figcaption>Both cells approach a protein level of 2. Time and protein levels use arbitrary units. Move the time slider to compare the two curves. When is the gap largest?</figcaption></figure>
+<div class="settings">
+<label for="speed">Speed multiplier <output id="factor" for="speed"></output></label>
+<input id="speed" type="range" min="1.1" max="5" step="0.1" value="2">
+<label for="moment">Measurement time <output id="timeValue" for="moment"></output></label>
+<input id="moment" type="range" min="0" max="4" step="0.001" value="2">
+<p id="reading" role="status"></p><div class="links"><button id="best">Find the widest gap</button><button class="link" id="restart">Reset</button></div>
+</div></div></section><section class="story"><div><div class="k"></div><h2>What’s behind the curves?</h2></div><div class="bio"><details>
+<summary>How can both cells reach the same level?</summary>
+
+<p>Both cells start with no protein. Each produces protein at a constant rate <em>k</em> and loses it at a rate proportional to the amount present, <em>A</em>. The equation is <strong>dA/dt = k − dA</strong>.</p>
+<p>The slower cell has <em>k</em> = 2 and <em>d</em> = 1. In the faster cell, the speed multiplier scales both rates. The ratio <em>k/d</em> stays at 2, so the final level stays the same.</p>
+</details>
+
+<details>
+<summary>Show me the math behind the widest gap</summary>
+
+<p>The gap grows until the two curves have the same slope.</p>
+<p>For a speed multiplier <em>s</em> greater than 1, the difference at time <em>t</em> is <strong>2(e<sup>−t</sup> − e<sup>−st</sup>)</strong>. Setting its derivative to zero gives <strong>t = ln(s)/(s − 1)</strong>. At twice the speed, the largest difference is 0.5 at time ln(2).</p>
+<p>This is the largest gap in the simulated responses. In an experiment, measurement noise can also influence the best time to sample.</p>
+<p><a href="talk.html">Follow the seminar →</a> · <a href="talk.html#/1/1">See the derivation →</a></p>
+</details></div></section><section id="interruptions" class="intro-pair"><div><div class="k">Experiment 2 · Signal interruptions</div><h2 id="when-does-a-dip-count-as-a-failure">When does a dip count as a failure?</h2>
+<p>The signal falls below the threshold at time 4 and recovers at time 6. In this example, a failure occurs only if the interruption lasts longer than the next component can tolerate.</p>
+<p>Move the slider to change the allowed time. The signal stays the same. Does your verdict change?</p>
+<p><a href="robust-design.html#reliability">Explore robust design</a></p></div>
+<figure class="study" data-example="dip">
+<figcaption>Brief loss of signal <small>Illustration</small></figcaption>
+<div class="drawing"></div>
+<div class="adjust" hidden><label for="tolerance">Time allowed below threshold <span>1.0</span></label>
+<input id="tolerance" type="range" min="0" max="4" step="0.1" value="1" aria-describedby="unit3"></div>
+<div id="unit3" class="units">Shaded interval = time allowed in arbitrary units</div>
+<output for="tolerance">The two-unit dip exceeds the one-unit tolerance.</output>
+</figure>
+</section>
+<section class="younger"><div class="k">Kids’ Corner · Ages 8–12</div><h2>Can you catch the glow?</h2><p>Time a photograph to catch two cells glowing at different brightness levels.</p><a class="more" href="kids.html">Play Photo Hunt →</a></section>
+</div><footer id="base"></footer></main>
+<script src="identity.js"></script><script src="nav.js"></script><script src="plot.js"></script><script src="models.js"></script><script src="research.js"></script></body></html>
